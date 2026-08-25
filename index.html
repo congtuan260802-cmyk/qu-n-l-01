@@ -46,13 +46,6 @@
                     <i class="fa-solid fa-right-to-bracket"></i> ĐĂNG NHẬP HỆ THỐNG
                 </button>
             </div>
-
-            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 text-[11px] text-stone-600 space-y-1">
-                <p class="font-bold text-stone-700">💡
-                
-                
-                
-            </div>
         </div>
     </div>
 
@@ -106,9 +99,7 @@
                     <div class="relative">
                         <label class="block text-xs font-bold text-stone-600 mb-1">CHỌN HOẶC NHẬP TÊN QUÁN / KHÁCH HÀNG:</label>
                         <input type="text" id="mobile-customer" onfocus="showDropdown('mobile-customer-dropdown')" oninput="filterCustomDropdown('mobile-customer', 'mobile-customer-dropdown')" placeholder="Nhập tên quán / khách hàng..." class="w-full p-2.5 border border-stone-300 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-amber-500 bg-white">
-                        <div id="mobile-customer-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 hidden divide-y divide-stone-100">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="mobile-customer-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 hidden divide-y divide-stone-100"></div>
                     </div>
                 </div>
             </div>
@@ -118,9 +109,7 @@
                     <span class="flex items-center gap-1"><i class="fa-solid fa-truck text-amber-700"></i> HÀNG TRÊN XE (QUẢN LÝ THEO KG)</span>
                     <span class="text-[11px] text-amber-700 font-semibold">(Chọn bao bán hoặc bấm Tặng 0đ)</span>
                 </h3>
-                <div id="mobile-stock-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <!-- Products in vehicle rendered here -->
-                </div>
+                <div id="mobile-stock-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
 
             <div class="bg-white p-3.5 rounded-xl shadow-sm border border-stone-200 space-y-3">
@@ -174,9 +163,7 @@
                     <div class="relative">
                         <label class="block font-bold text-stone-600 mb-1">CHỌN HOẶC NHẬP XE NẠP HÀNG:</label>
                         <input type="text" id="dispatch-vehicle" onfocus="showDropdown('dispatch-vehicle-dropdown')" oninput="filterCustomDropdown('dispatch-vehicle', 'dispatch-vehicle-dropdown')" placeholder="Nhập tên xe / tài xế..." class="w-full p-2.5 border rounded-lg font-bold bg-white text-stone-900 border-stone-300 focus:ring-2 focus:ring-amber-500">
-                        <div id="dispatch-vehicle-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 hidden divide-y divide-stone-100">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="dispatch-vehicle-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 hidden divide-y divide-stone-100"></div>
                     </div>
                     <div>
                         <label class="block font-bold text-stone-600 mb-1">NGÀY ĐI GIAO:</label>
@@ -188,9 +175,7 @@
                     <div class="relative">
                         <label class="block font-bold text-stone-600 mb-1">SẢN PHẨM CÀ PHÊ:</label>
                         <input type="text" id="dispatch-product" onfocus="showDropdown('dispatch-product-dropdown')" oninput="filterCustomDropdown('dispatch-product', 'dispatch-product-dropdown')" placeholder="Nhập tên sản phẩm..." class="w-full p-2 border rounded bg-white font-semibold">
-                        <div id="dispatch-product-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 hidden divide-y divide-stone-100">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="dispatch-product-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-stone-300 rounded-lg shadow-lg max-h-48 overflow-y-auto z-50 hidden divide-y divide-stone-100"></div>
                     </div>
                     <div>
                         <label class="block font-bold text-stone-600 mb-1">SỐ LƯỢNG NẠP (KG):</label>
@@ -202,6 +187,26 @@
                 </div>
             </div>
 
+            <!-- 📊 PHẦN BỔ SUNG: TỔNG KHO TỪNG XE -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <h2 class="font-bold text-base text-stone-800 mb-3 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-warehouse"></i> 📊 TỔNG HÀNG TỒN HIỆN TẠI TRÊN TỪNG XE
+                </h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border rounded-lg overflow-hidden text-xs">
+                        <thead>
+                            <tr class="bg-stone-200 text-stone-800 font-bold">
+                                <th class="p-2.5 border w-1/3">Tên Xe / Tài Xế</th>
+                                <th class="p-2.5 border">Sản Phẩm & Tồn Kho Thực Tế (Kg / Bao)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dispatch-vehicle-stock-tbody" class="divide-y text-xs bg-white">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
                 <h2 class="font-bold text-base text-stone-800 mb-3 flex items-center gap-2 text-rose-800">
                     <i class="fa-solid fa-warehouse"></i> THU HỒI HÀNG TỒN TRÊN XE TRẢ VỀ KHO (CUỐI NGÀY)
@@ -210,9 +215,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs items-end bg-rose-50/50 p-3 rounded-lg border border-rose-100">
                     <div>
                         <label class="block font-bold text-stone-700 mb-1">CHỌN XE CẦN THU HỒI:</label>
-                        <select id="return-vehicle" class="w-full p-2 border rounded-lg font-semibold bg-white">
-                            <!-- Populated by JS -->
-                        </select>
+                        <select id="return-vehicle" class="w-full p-2 border rounded-lg font-semibold bg-white"></select>
                     </div>
                     <div>
                         <label class="block font-bold text-stone-700 mb-1">NGÀY KẾT TOÁN:</label>
@@ -236,9 +239,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4 bg-emerald-50/60 p-3 rounded-xl border border-emerald-200 text-xs">
                     <div>
                         <label class="block font-bold text-stone-700 mb-1">LỌC THEO XE / TÀI XẾ:</label>
-                        <select id="report-vehicle" onchange="renderReport()" class="w-full p-2 border rounded-lg font-bold text-stone-800 bg-white">
-                            <!-- Populated by JS -->
-                        </select>
+                        <select id="report-vehicle" onchange="renderReport()" class="w-full p-2 border rounded-lg font-bold text-stone-800 bg-white"></select>
                     </div>
                     <div>
                         <label class="block font-bold text-stone-700 mb-1">KHOẢNG THỜI GIAN:</label>
@@ -253,9 +254,7 @@
                         <label class="block font-bold text-stone-700 mb-1">CHỌN NGÀY BÁO CÁO:</label>
                         <input type="date" id="report-date" onchange="renderReport()" class="w-full p-2 border rounded-lg font-bold text-stone-800 bg-white">
                     </div>
-                    <div id="report-period-display" class="flex flex-col justify-end pb-1 font-bold text-amber-900 text-xs">
-                        <!-- Tự động hiển thị khoảng ngày -->
-                    </div>
+                    <div id="report-period-display" class="flex flex-col justify-end pb-1 font-bold text-amber-900 text-xs"></div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-xs">
@@ -288,9 +287,7 @@
                                 <th class="p-2.5 border text-right">Doanh Thu Thu Về</th>
                             </tr>
                         </thead>
-                        <tbody id="report-product-tbody" class="divide-y text-xs bg-white">
-                            <!-- Rendered via JS -->
-                        </tbody>
+                        <tbody id="report-product-tbody" class="divide-y text-xs bg-white"></tbody>
                     </table>
                 </div>
 
@@ -309,9 +306,7 @@
                                 <th class="p-2 border text-center">In</th>
                             </tr>
                         </thead>
-                        <tbody id="report-orders-tbody" class="divide-y text-xs bg-white">
-                            <!-- Rendered via JS -->
-                        </tbody>
+                        <tbody id="report-orders-tbody" class="divide-y text-xs bg-white"></tbody>
                     </table>
                 </div>
             </div>
@@ -367,9 +362,7 @@
                                 <th class="p-2.5 border text-center">Thao Tác</th>
                             </tr>
                         </thead>
-                        <tbody id="customer-stats-tbody" class="divide-y text-xs bg-white">
-                            <!-- Rendered via JS -->
-                        </tbody>
+                        <tbody id="customer-stats-tbody" class="divide-y text-xs bg-white"></tbody>
                     </table>
                 </div>
             </div>
@@ -415,9 +408,7 @@
                                 <th class="p-2.5 border text-center">Thao Tác</th>
                             </tr>
                         </thead>
-                        <tbody id="accounts-table-tbody" class="divide-y text-xs bg-white">
-                            <!-- Rendered via JS -->
-                        </tbody>
+                        <tbody id="accounts-table-tbody" class="divide-y text-xs bg-white"></tbody>
                     </table>
                 </div>
             </div>
@@ -447,9 +438,7 @@
                     <th class="py-1 text-right">T.Tiền</th>
                 </tr>
             </thead>
-            <tbody id="inv-items-body" class="divide-y">
-                <!-- Items -->
-            </tbody>
+            <tbody id="inv-items-body" class="divide-y"></tbody>
         </table>
         <div class="text-xs border-t pt-2 space-y-1 text-right">
             <p>Chiết khấu / Giảm giá: <b id="inv-discount">0 đ</b></p>
@@ -531,7 +520,6 @@
                 { id: 3, name: "Cà phê Hạt Moka Cầu Đất", packKg: 0.5, defaultPrice: 130000 }
             ];
 
-            // Tự động đồng bộ danh sách xe từ danh sách tài khoản driver
             vehicles = [];
             for(let accKey in ACCOUNTS) {
                 if(ACCOUNTS[accKey].role === 'driver') {
@@ -737,9 +725,57 @@
             }
 
             if(tabName === 'mobile') loadMobileVehicleStock();
+            if(tabName === 'dispatch') {
+                renderDispatchVehicleStock();
+            }
             if(tabName === 'report') renderReport();
             if(tabName === 'customers') renderCustomerStats();
             if(tabName === 'accounts') renderAccountsManagement();
+        }
+
+        // --- HÀM TÍNH TOÁN & HIỂN THỊ TỔNG KHO TỪNG XE ---
+        function renderDispatchVehicleStock() {
+            const tbody = document.getElementById('dispatch-vehicle-stock-tbody');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+
+            vehicles.forEach(v => {
+                // Tính cộng dồn tất cả các giao dịch xuất kho trừ đi đơn bán của xe v
+                const stockMap = {};
+                products.forEach(p => stockMap[p.id] = 0);
+
+                dispatches.filter(d => d.vehicleId === v.id).forEach(d => {
+                    stockMap[d.productId] = (stockMap[d.productId] || 0) + Number(d.totalKg);
+                });
+
+                orders.filter(o => o.vehicleId === v.id).forEach(o => {
+                    o.items.forEach(item => {
+                        const prod = products.find(p => p.id === item.productId);
+                        const itemKg = item.qtyBao * (prod ? prod.packKg : 0.5);
+                        stockMap[item.productId] = (stockMap[item.productId] || 0) - itemKg;
+                    });
+                });
+
+                let stockDetails = [];
+                products.forEach(p => {
+                    const kg = stockMap[p.id] || 0;
+                    if(kg !== 0) {
+                        const bao = Math.floor(kg / p.packKg);
+                        stockDetails.push(`• <b>${p.name}</b>: <span class="${kg < 0 ? 'text-rose-600 font-bold' : 'text-amber-900 font-bold'}">${kg} kg (~ ${bao} bao)</span>`);
+                    }
+                });
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-stone-50">
+                        <td class="p-2.5 border font-bold text-stone-900 align-top">${v.name}</td>
+                        <td class="p-2.5 border">${stockDetails.length > 0 ? stockDetails.join('<br>') : '<span class="text-stone-400 italic">Không còn hàng tồn trên xe</span>'}</td>
+                    </tr>
+                `;
+            });
+
+            if(vehicles.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="2" class="p-3 text-center text-stone-400 italic">Chưa có xe nào trong hệ thống.</td></tr>`;
+            }
         }
 
         // --- TÍNH TỒN KHO THEO KG TRÊN XE ---
@@ -983,6 +1019,7 @@
             currentMobileCart = [];
             renderMobileCart();
             loadMobileVehicleStock();
+            renderDispatchVehicleStock();
         }
 
         // --- TAB 2: CẤP HÀNG & THU HỒI ---
@@ -1012,6 +1049,7 @@
             dispatches.push({ id: Date.now(), vehicleId: veh.id, date, productId: prod.id, totalKg });
             saveStorage();
             updateUIControls();
+            renderDispatchVehicleStock();
 
             const displayTon = totalKg >= 1000 ? `${totalKg / 1000} Tấn` : `${totalKg} Kg`;
             alert(`✅ Đã nạp thành công ${displayTon} [${prod.name}] lên [${veh.name}]!`);
@@ -1046,6 +1084,7 @@
             }
 
             saveStorage();
+            renderDispatchVehicleStock();
             alert("🔄 Đã hoàn tất thu hồi tất cả cà phê tồn trên xe trả về kho!");
             loadMobileVehicleStock();
             renderReport();
